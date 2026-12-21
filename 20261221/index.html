@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>20261215 — Napoleon's Theorem</title>
+  <title>20261221 — Tautochrone</title>
   <script src="../p5.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/mp4-muxer@5.1.3/build/mp4-muxer.min.js"></script>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { background: #F2F0EA; overflow: hidden; font-family: ui-monospace, "Menlo", "Consolas", monospace; }
+    body { background: #000; overflow: hidden; font-family: ui-monospace, "Menlo", "Consolas", monospace; }
 canvas { display: block; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); width: min(100vw, 56.25vh) !important; height: auto !important; width: min(100vw, 56.25dvh) !important; }
     #controls { position: fixed; top: 18px; left: 18px; background: rgba(0,0,0,0.82); padding: 14px 16px; border-radius: 14px; color: #bbb; z-index: 100; border: 1px solid rgba(255,255,255,0.1); backdrop-filter: blur(14px); min-width: 320px; max-width: calc(100vw - 36px); max-height: calc(100vh - 36px); overflow-y: auto; }
     #controls strong { color: #fff; font-size: clamp(13px, 1.1vw + 9px, 15px); letter-spacing: 0.14em; }
@@ -37,16 +37,17 @@ canvas { display: block; position: fixed; top: 50%; left: 50%; transform: transl
 <body>
   <button id="openControls" aria-controls="controls">Controls</button>
   <div id="controls" hidden>
-    <div><strong>20261215 — NAPOLEON</strong><button id="closeControls" aria-label="Hide controls">×</button></div>
+    <div><strong>20261221 — TAUTOCHRONE</strong><button id="closeControls" aria-label="Hide controls">×</button></div>
     <button id="startBtn">Record</button>
     <button id="stopBtn" disabled>Stop</button>
+    <button id="exportBtn">Export MP4</button>
     <div id="status">Ready</div>
     <div id="progressTrack"><div id="progressFill"></div></div>
     <div id="info">
-      Duration: <span id="duration">0.0</span>s / <span id="maxDuration">10</span>s<br>
+      Duration: <span id="duration">0.0</span>s / <span id="maxDuration">8</span>s<br>
       Frames: <span id="frameCount">0</span> / <span id="maxFrames">—</span><br>
       Canvas: <span id="canvasSize">—</span><br>
-      Shortcut: <span>R</span> record · <span>S</span> still · <span>H</span> controls · <span>P</span> pause
+      Shortcut: <span>R</span> record · <span>E</span> export · <span>S</span> still · <span>H</span> controls · <span>P</span> pause
     </div>
     <div id="sim">
       <label class="slider">Animation speed (preview) <span id="speedValue">—</span><input id="speedSlider" type="range" min="0.25" max="2" step="0.05"></label>
@@ -55,22 +56,21 @@ canvas { display: block; position: fixed; top: 50%; left: 50%; transform: transl
       <button id="pauseBtn">Pause</button>
       <button id="resetBtn">Reset</button>
       <div id="toggles">
-        <label><input id="showConstruction" type="checkbox" checked>Equilaterals</label>
-        <label><input id="showCircles" type="checkbox" checked>Circumcircles</label>
-        <label><input id="showRings" type="checkbox" checked>Rings · axes</label>
-        <label><input id="showInner" type="checkbox" checked>Inner Napoleon</label>
-        <label><input id="showTraces" type="checkbox" checked>Traces</label>
-        <label><input id="showFermat" type="checkbox" checked>Fermat point</label>
+        <label><input id="showLanes" type="checkbox" checked>Trails</label>
+        <label><input id="showTicks" type="checkbox" checked>Equal-time ticks</label>
+        <label><input id="showGuides" type="checkbox" checked>Height guides</label>
+        <label><input id="showSpacetime" type="checkbox" checked>Space–time</label>
         <label><input id="showNotes" type="checkbox" checked>Annotations</label>
         <label><input id="showMath" type="checkbox" checked>Math info</label>
       </div>
       <div id="math">
-        Residual: <span id="residualValue">—</span><br>
+        Arrival spread: <span id="spreadValue">—</span><br>
         Frame: <span id="costValue">—</span>
       </div>
     </div>
   </div>
-<script src="napoleon.js?v=20261215-napoleon-6"></script>
-<script src="sketch.js?v=20261215-napoleon-7"></script>
+<script src="tautochrone.js?v=20261221-9"></script>
+<script src="sketch.js?v=20261221-9"></script>
+<script src="capture.js?v=20261221-9"></script>
 </body>
 </html>
